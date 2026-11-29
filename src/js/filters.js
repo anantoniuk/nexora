@@ -1,4 +1,4 @@
-import { showAllAi } from "./currency-categories.js";
+import { showAllAi, updateSubtitle } from "./currency-categories.js";
 
 const allCategoriesLink = document.querySelector(".all-categories");
 const filtersList = document.querySelector(".filters__list");
@@ -14,6 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   showAllAi();
+  updateSubtitle();
 
   const filterEl = document.querySelector(`.filter--${filter}`);
   if (filterEl) filterEl.classList.add("filter--active");
@@ -33,8 +34,6 @@ filtersList.addEventListener("click", (e) => {
   if (!filterBtn) return;
 
   const filter = filterBtn.dataset.filter;
-  const resultSubtitle = document.querySelector(".result-subtitle");
-  resultSubtitle.textContent = `Добірка сервісів для категорії «${filter}» `;
 
   const url = new URL(window.location.href);
   url.searchParams.set("category", filter);
@@ -42,7 +41,7 @@ filtersList.addEventListener("click", (e) => {
   history.pushState(null, "", url); // MDN Reference
 
   showAllAi();
-
+  updateSubtitle();
   document.querySelectorAll(".filter--active").forEach((el) => {
     el.classList.remove("filter--active");
   });

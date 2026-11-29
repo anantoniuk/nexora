@@ -13,6 +13,7 @@ const categoryAliases = {
   texts: "text",
   coding: "programming",
   sound: "audio_music",
+  audio: "audio_music",
 };
 
 export function showAllAi() {
@@ -44,6 +45,7 @@ export function showAllAi() {
         emptyMessage.classList.toggle("hidden", filteredTools.length > 0);
       }
 
+      updateSubtitle();
       renderCards(filteredTools);
     })
     .catch((error) => {
@@ -73,10 +75,10 @@ function priceFilter(price, event) {
     })
     .then((allAi) => {
       const filteredTools = allAi.filter((ai) => ai.pricing === price);
-      const resultSubtitle = document.querySelector(".result-subtitle");
-      resultSubtitle.textContent = `Добірка сервісів для категорії «${Дизайн}» з форматом доступу «${price}».`;
+      updateSubtitle();
       renderCards(filteredTools);
     })
+
     .catch((error) => {
       console.error("Помилка:", error);
     });
@@ -90,20 +92,22 @@ const priceLabels = {
   limited: "З лімітом",
   paid: "Преміум",
 };
-
-function updateSubtitle() {
-  const categoryLabels = {
-    all: "Усі категорії",
-    design: "Дизайн",
-    animation: "Анімація",
-    video: "Відео",
-    audio_music: "Аудіо та музика",
-    sound: "Аудіо та музика",
-    texts: "Тексти",
-    text: "Тексти",
-    coding: "Програмування",
-    programming: "Програмування",
-  };
+const categoryLabels = {
+  all: "Усі категорії",
+  design: "Дизайн",
+  animation: "Анімація",
+  video: "Відео",
+  audio: "Аудіо та музика",
+  audio_music: "Аудіо та музика",
+  sound: "Аудіо та музика",
+  texts: "Тексти",
+  text: "Тексти",
+  coding: "Програмування",
+  programming: "Програмування",
+  marketing: "Маркетинг",
+  productivity: "Продуктивність",
+};
+export function updateSubtitle() {
   const url = new URL(window.location.href);
   const category = url.searchParams.get("category");
   const price = url.searchParams.get("price");
@@ -135,7 +139,6 @@ paidCard.addEventListener("click", (event) => {
   priceFilter("paid", event);
   updateSubtitle();
 });
-
 if (categoriesList) {
   categoriesList.addEventListener("click", () => {
     setTimeout(updateSubtitle, 0);
